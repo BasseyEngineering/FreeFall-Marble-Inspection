@@ -1,0 +1,14 @@
+{
+    "calibration_version": "1.0",
+    "status": "preliminary",
+    "calibration_date": "2026-12-09T17:24:03.278178",
+    "reference_marble": "Type_01",
+    "actual_diameter_mm": 16.0,
+    "detected_diameter_pixels": 196.0,
+    "pixels_per_mm": 12.25,
+    "mm_per_pixel": 0.08163265306122448,
+    "centre_x_pixels": 1024,
+    "centre_y_pixels": 964,
+    "radius_pixels": 98,
+    "calibration_method": "Hough Circle and caliper"
+}

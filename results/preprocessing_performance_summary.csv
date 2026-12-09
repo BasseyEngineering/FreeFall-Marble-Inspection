@@ -1,0 +1,3 @@
+method,total_samples,single_circle_detections,failed_detections,detection_rate_pct,MAE_mm,RMSE_mm,MAPE_pct,maximum_error_pct
+Gaussian Only,8,8,0,100.0,1.041938844019054,2.2601465960598706,6.4109492224492985,38.41713145338168
+CLAHE + Gaussian,8,6,2,75.0,0.18061253554156073,0.20723164862101529,1.1201880465561478,2.1777257098491543
