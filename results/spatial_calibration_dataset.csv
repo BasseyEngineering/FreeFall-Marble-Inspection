@@ -1,0 +1,16 @@
+position,filename,image_path,width,height,channels,status
+centre,Type_01_centre_20261209_204951_385510.png,C:\Users\user\Documents\STB600_Marble_Inspection\calibration\spatial_calibration\centre\Type_01_centre_20261209_204951_385510.png,2448,2048,3,Valid
+centre,Type_01_centre_20261209_205021_522144.png,C:\Users\user\Documents\STB600_Marble_Inspection\calibration\spatial_calibration\centre\Type_01_centre_20261209_205021_522144.png,2448,2048,3,Valid
+centre,Type_01_centre_20261209_205055_823402.png,C:\Users\user\Documents\STB600_Marble_Inspection\calibration\spatial_calibration\centre\Type_01_centre_20261209_205055_823402.png,2448,2048,3,Valid
+top,Type_01_top_20261209_210149_552484.png,C:\Users\user\Documents\STB600_Marble_Inspection\calibration\spatial_calibration\top\Type_01_top_20261209_210149_552484.png,2448,2048,3,Valid
+top,Type_01_top_20261209_210235_706675.png,C:\Users\user\Documents\STB600_Marble_Inspection\calibration\spatial_calibration\top\Type_01_top_20261209_210235_706675.png,2448,2048,3,Valid
+top,Type_01_top_20261209_210324_041924.png,C:\Users\user\Documents\STB600_Marble_Inspection\calibration\spatial_calibration\top\Type_01_top_20261209_210324_041924.png,2448,2048,3,Valid
+left,Type_01_left_20261209_210533_955333.png,C:\Users\user\Documents\STB600_Marble_Inspection\calibration\spatial_calibration\left\Type_01_left_20261209_210533_955333.png,2448,2048,3,Valid
+left,Type_01_left_20261209_210737_562466.png,C:\Users\user\Documents\STB600_Marble_Inspection\calibration\spatial_calibration\left\Type_01_left_20261209_210737_562466.png,2448,2048,3,Valid
+left,Type_01_left_20261209_210802_414392.png,C:\Users\user\Documents\STB600_Marble_Inspection\calibration\spatial_calibration\left\Type_01_left_20261209_210802_414392.png,2448,2048,3,Valid
+right,Type_01_right_20261209_210853_407044.png,C:\Users\user\Documents\STB600_Marble_Inspection\calibration\spatial_calibration\right\Type_01_right_20261209_210853_407044.png,2448,2048,3,Valid
+right,Type_01_right_20261209_210914_300067.png,C:\Users\user\Documents\STB600_Marble_Inspection\calibration\spatial_calibration\right\Type_01_right_20261209_210914_300067.png,2448,2048,3,Valid
+right,Type_01_right_20261209_210932_972740.png,C:\Users\user\Documents\STB600_Marble_Inspection\calibration\spatial_calibration\right\Type_01_right_20261209_210932_972740.png,2448,2048,3,Valid
+bottom,Type_01_bottom_20261209_211029_891627.png,C:\Users\user\Documents\STB600_Marble_Inspection\calibration\spatial_calibration\bottom\Type_01_bottom_20261209_211029_891627.png,2448,2048,3,Valid
+bottom,Type_01_bottom_20261209_211045_945181.png,C:\Users\user\Documents\STB600_Marble_Inspection\calibration\spatial_calibration\bottom\Type_01_bottom_20261209_211045_945181.png,2448,2048,3,Valid
+bottom,Type_01_bottom_20261209_211100_028358.png,C:\Users\user\Documents\STB600_Marble_Inspection\calibration\spatial_calibration\bottom\Type_01_bottom_20261209_211100_028358.png,2448,2048,3,Valid
