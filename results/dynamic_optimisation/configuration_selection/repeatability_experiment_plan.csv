@@ -1,0 +1,16 @@
+execution_order,configuration,exposure_us,gain_db,trial_number,marble_type,reference_diameter_mm,status
+1,C,250,18,5,Type_01,16.0,Pending
+2,E,100,18,2,Type_01,16.0,Pending
+3,A,250,12,1,Type_01,16.0,Pending
+4,E,100,18,4,Type_01,16.0,Pending
+5,C,250,18,1,Type_01,16.0,Pending
+6,C,250,18,4,Type_01,16.0,Pending
+7,A,250,12,3,Type_01,16.0,Pending
+8,A,250,12,2,Type_01,16.0,Pending
+9,E,100,18,5,Type_01,16.0,Pending
+10,A,250,12,5,Type_01,16.0,Pending
+11,C,250,18,3,Type_01,16.0,Pending
+12,E,100,18,1,Type_01,16.0,Pending
+13,E,100,18,3,Type_01,16.0,Pending
+14,A,250,12,4,Type_01,16.0,Pending
+15,C,250,18,2,Type_01,16.0,Pending

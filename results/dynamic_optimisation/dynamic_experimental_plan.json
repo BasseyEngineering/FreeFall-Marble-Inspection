@@ -1,0 +1,52 @@
+{
+    "created_at": "2026-12-12T16:17:37.319959",
+    "camera_serial": "40743925",
+    "reference_marble": "Type_01",
+    "reference_diameter_mm": 16.0,
+    "calibration_status": "Preliminary",
+    "pixels_per_mm": 12.25,
+    "reported_fps": 71.80297264306742,
+    "estimated_velocity_px_s": 43613.19764631195,
+    "capture_duration_seconds": 3.0,
+    "screening_drops_per_configuration": 1,
+    "configurations": [
+        {
+            "configuration": "Baseline",
+            "exposure_us": 500,
+            "gain_db": 12
+        },
+        {
+            "configuration": "A",
+            "exposure_us": 250,
+            "gain_db": 12
+        },
+        {
+            "configuration": "B",
+            "exposure_us": 250,
+            "gain_db": 15
+        },
+        {
+            "configuration": "C",
+            "exposure_us": 250,
+            "gain_db": 18
+        },
+        {
+            "configuration": "D",
+            "exposure_us": 100,
+            "gain_db": 15
+        },
+        {
+            "configuration": "E",
+            "exposure_us": 100,
+            "gain_db": 18
+        },
+        {
+            "configuration": "F",
+            "exposure_us": 100,
+            "gain_db": 21
+        }
+    ],
+    "available_storage_gb": 7.623729152,
+    "required_storage_gb": 14.47552256,
+    "storage_sufficient": false
+}

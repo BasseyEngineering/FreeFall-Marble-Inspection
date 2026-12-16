@@ -1,0 +1,16 @@
+{
+    "specimen_id": "Type_01_S001",
+    "marble_type": "Type_01",
+    "reference_diameter_mm": 16.0,
+    "orientation_count": 5,
+    "reference_images": {
+        "O1": "C:\\Users\\user\\Documents\\STB600_Marble_Inspection\\data\\repeatability_experiment\\orientation_references\\Type_01_S001\\O1\\Type_01_S001_O1_20261212_183901_659057.png",
+        "O2": "C:\\Users\\user\\Documents\\STB600_Marble_Inspection\\data\\repeatability_experiment\\orientation_references\\Type_01_S001\\O2\\Type_01_S001_O2_20261212_184015_151617.png",
+        "O3": "C:\\Users\\user\\Documents\\STB600_Marble_Inspection\\data\\repeatability_experiment\\orientation_references\\Type_01_S001\\O3\\Type_01_S001_O3_20261212_185407_375426.png",
+        "O4": "C:\\Users\\user\\Documents\\STB600_Marble_Inspection\\data\\repeatability_experiment\\orientation_references\\Type_01_S001\\O4\\Type_01_S001_O4_20261212_185613_398620.png",
+        "O5": "C:\\Users\\user\\Documents\\STB600_Marble_Inspection\\data\\repeatability_experiment\\orientation_references\\Type_01_S001\\O5\\Type_01_S001_O5_20261212_185923_627805.png"
+    },
+    "purpose": "Orientation documentation",
+    "classification_validation_completed": false,
+    "orientation_angles_measured": false
+}

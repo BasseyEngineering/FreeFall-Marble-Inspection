@@ -1,0 +1,1 @@
+The original Cell 35D colour analysis is invalid because background regions were selected instead of the marble. Do not use the original colour statistics or graphs for classification. Original files are retained for traceability.

@@ -1,0 +1,539 @@
+def run_next_repeatability_trial():
+
+    global repeatability_plan_df
+    global repeatability_pending_capture
+
+    # Prevent overwriting a capture awaiting review.
+
+    if globals().get(
+        "repeatability_pending_capture"
+    ) is not None:
+
+        raise RuntimeError(
+            "Previous capture is awaiting review."
+        )
+
+    repeatability_plan_df = pd.read_csv(
+        progress_path
+    )
+
+    pending = repeatability_plan_df[
+        repeatability_plan_df["status"]
+        == "Pending"
+    ].sort_values("execution_order")
+
+    if pending.empty:
+
+        print("All planned trials completed.")
+        return
+
+    trial = pending.iloc[0]
+
+    configuration = str(
+        trial["configuration"]
+    )
+
+    execution_order = int(
+        trial["execution_order"]
+    )
+
+    trial_number = int(
+        trial["trial_number"]
+    )
+
+    exposure_us = float(
+        trial["exposure_us"]
+    )
+
+    gain_db = float(
+        trial["gain_db"]
+    )
+
+    # --------------------------------------------------------
+    # Configure camera
+    # --------------------------------------------------------
+
+    settings = repeat_configure_camera(
+        exposure_us,
+        gain_db
+    )
+
+    print("\nREPEATABILITY EXPERIMENT")
+    print("=" * 65)
+
+    print("Execution order:", execution_order)
+    print("Configuration:", configuration)
+    print("Trial number:", trial_number)
+    print("Exposure:", settings["exposure_us"])
+    print("Gain:", settings["gain_db"])
+    print("Marble type: Type_01")
+    print("Reference diameter: 16.0 mm")
+
+    # --------------------------------------------------------
+    # Create unique experimental directory
+    # --------------------------------------------------------
+
+    timestamp = datetime.now().strftime(
+        "%Y%m%d_%H%M%S_%f"
+    )
+
+    experiment_id = (
+        f"Trial_{execution_order:02d}_"
+        f"{configuration}_{timestamp}"
+    )
+
+    experiment_dir = (
+
+        repeatability_data_dir
+        / configuration_folders[configuration]
+        / experiment_id
+    )
+
+    raw_dir = experiment_dir / "raw_bayer"
+    colour_dir = experiment_dir / "colour_frames"
+
+    raw_dir.mkdir(
+        parents=True,
+        exist_ok=False
+    )
+
+    colour_dir.mkdir(
+        parents=True,
+        exist_ok=False
+    )
+
+    # --------------------------------------------------------
+    # Capture background
+    # --------------------------------------------------------
+
+    print("\nCapturing empty background...")
+
+    (
+        background_raw,
+        background_bgr,
+        background_small
+
+    ) = repeat_capture_background()
+
+    repeat_save_image(
+        experiment_dir / "background_raw.png",
+        background_raw
+    )
+
+    repeat_save_image(
+        experiment_dir / "background_colour.png",
+        background_bgr
+    )
+
+    repeat_save_image(
+        experiment_dir / "background_small.png",
+        background_small
+    )
+
+    repeat_save_image(
+        experiment_dir / "background_gray.png",
+        cv2.cvtColor(
+            background_bgr,
+            cv2.COLOR_BGR2GRAY
+        )
+    )
+
+    # --------------------------------------------------------
+    # Acquire free-fall sequence
+    # --------------------------------------------------------
+
+    (
+        frames,
+        metadata_df,
+        failed_grabs,
+        elapsed,
+        measured_fps
+
+    ) = repeat_capture_sequence(
+        repeat_capture_duration
+    )
+
+    if not frames:
+
+        raise RuntimeError(
+            "No frames acquired."
+        )
+
+    # Preserve the temporary sequence until reviewed.
+
+    repeatability_pending_capture = {
+
+        "frames": frames,
+
+        "experiment_dir": experiment_dir,
+
+        "execution_order": execution_order,
+
+        "experiment_id": experiment_id
+    }
+
+    # --------------------------------------------------------
+    # Detect candidate frames
+    # --------------------------------------------------------
+
+    candidate_indices, motion_df = (
+        repeat_detect_candidates(
+            frames,
+            background_small
+        )
+    )
+
+    retained_indices = (
+        repeat_select_retained_frames(
+            candidate_indices,
+            len(frames)
+        )
+    )
+
+    repeatability_pending_capture[
+        "candidate_indices"
+    ] = candidate_indices
+
+    repeatability_pending_capture[
+        "retained_indices"
+    ] = retained_indices
+
+    # --------------------------------------------------------
+    # Save retained raw and colour frames
+    # --------------------------------------------------------
+
+    for index in retained_indices:
+
+        raw_frame = frames[index]
+
+        colour_frame = repeat_bayer_to_bgr(
+            raw_frame
+        )
+
+        filename = f"frame_{index:04d}.png"
+
+        repeat_save_image(
+            raw_dir / filename,
+            raw_frame
+        )
+
+        repeat_save_image(
+            colour_dir / filename,
+            colour_frame
+        )
+
+    # --------------------------------------------------------
+    # Save metadata
+    # --------------------------------------------------------
+
+    metadata_df = metadata_df.merge(
+        motion_df,
+        on="frame_number",
+        how="left"
+    )
+
+    metadata_df["retained"] = (
+        metadata_df["frame_number"]
+        .isin(retained_indices)
+    )
+
+    metadata_df.to_csv(
+        experiment_dir / "frame_metadata.csv",
+        index=False
+    )
+
+    # Check for block ID discontinuities.
+
+    block_differences = (
+        metadata_df["block_id"]
+        .diff()
+        .dropna()
+    )
+
+    block_discontinuities = int(
+        (block_differences != 1).sum()
+    )
+
+    # --------------------------------------------------------
+    # Save contact sheet
+    # --------------------------------------------------------
+
+    repeat_save_contact_sheet(
+
+        frames,
+
+        candidate_indices,
+
+        experiment_dir / "contact_sheet.png"
+    )
+
+    # --------------------------------------------------------
+    # Save acquisition report
+    # --------------------------------------------------------
+
+    acquisition_report = {
+
+        "experiment_id": experiment_id,
+
+        "execution_order": execution_order,
+
+        "configuration": configuration,
+
+        "trial_number": trial_number,
+
+        "marble_type": "Type_01",
+
+        "reference_diameter_mm": 16.0,
+
+        "camera_settings": settings,
+
+        "capture_duration_seconds": elapsed,
+
+        "captured_frames": len(frames),
+
+        "candidate_frames": len(
+            candidate_indices
+        ),
+
+        "saved_frames": len(
+            retained_indices
+        ),
+
+        "candidate_indices": candidate_indices,
+
+        "retained_indices": retained_indices,
+
+        "measured_fps": measured_fps,
+
+        "failed_grabs": failed_grabs,
+
+        "block_id_discontinuities":
+            block_discontinuities,
+
+        "motion_threshold":
+            repeat_motion_threshold,
+
+        "minimum_motion_area":
+            repeat_minimum_motion_area,
+
+        "calibration_status": "Preliminary",
+
+        "review_status": "Pending"
+    }
+
+    with open(
+        experiment_dir / "acquisition_report.json",
+        "w"
+    ) as file:
+
+        json.dump(
+            acquisition_report,
+            file,
+            indent=4
+        )
+
+    # --------------------------------------------------------
+    # Verify saved files
+    # --------------------------------------------------------
+
+    raw_count = len(
+        list(raw_dir.glob("*.png"))
+    )
+
+    colour_count = len(
+        list(colour_dir.glob("*.png"))
+    )
+
+    files_verified = (
+
+        raw_count == len(retained_indices)
+
+        and colour_count == len(retained_indices)
+
+        and (
+            experiment_dir / "frame_metadata.csv"
+        ).exists()
+
+        and (
+            experiment_dir / "contact_sheet.png"
+        ).exists()
+
+        and (
+            experiment_dir / "acquisition_report.json"
+        ).exists()
+    )
+
+    if not files_verified:
+
+        raise RuntimeError(
+            "Saved file verification failed."
+        )
+
+    # --------------------------------------------------------
+    # Update experimental progress
+    # --------------------------------------------------------
+
+    row_index = repeatability_plan_df.index[
+        repeatability_plan_df["execution_order"]
+        == execution_order
+    ][0]
+
+    updates = {
+
+        "status": "Captured_Pending_Review",
+
+        "experiment_id": experiment_id,
+
+        "capture_timestamp":
+            datetime.now().isoformat(),
+
+        "captured_frames": len(frames),
+
+        "candidate_frames": len(
+            candidate_indices
+        ),
+
+        "saved_frames": len(
+            retained_indices
+        ),
+
+        "measured_fps": measured_fps,
+
+        "failed_grabs": failed_grabs,
+
+        "experiment_path": str(experiment_dir),
+
+        "notes": "Awaiting visual review"
+    }
+
+    for column, value in updates.items():
+
+        if isinstance(value, str):
+
+            repeatability_plan_df[column] = (
+                repeatability_plan_df[column]
+                .astype("object")
+            )
+
+        repeatability_plan_df.loc[
+            row_index,
+            column
+        ] = value
+
+    repeatability_plan_df.to_csv(
+        progress_path,
+        index=False
+    )
+
+    # --------------------------------------------------------
+    # Display acquisition results
+    # --------------------------------------------------------
+
+    print("\nACQUISITION RESULTS")
+    print("=" * 65)
+
+    print("Captured frames:", len(frames))
+
+    print(
+        "Candidate frames:",
+        len(candidate_indices)
+    )
+
+    print(
+        "Retained frames:",
+        len(retained_indices)
+    )
+
+    print(
+        "Measured FPS:",
+        round(measured_fps, 3)
+    )
+
+    print("Failed grabs:", failed_grabs)
+
+    print(
+        "Block ID discontinuities:",
+        block_discontinuities
+    )
+
+    print(
+        "Candidate indices:",
+        candidate_indices
+    )
+
+    print(
+        "Retained indices:",
+        retained_indices
+    )
+
+    print("Saved files verified:", files_verified)
+
+    print(
+        "Temporary sequence preserved in RAM:",
+        True
+    )
+
+    print("\nExperiment directory:")
+    print(experiment_dir)
+
+    # --------------------------------------------------------
+    # Display candidate colour images
+    # --------------------------------------------------------
+
+    if candidate_indices:
+
+        count = len(candidate_indices)
+
+        columns = min(4, count)
+        rows = int(np.ceil(count / columns))
+
+        fig, axes = plt.subplots(
+            rows,
+            columns,
+            figsize=(5 * columns, 5 * rows),
+            squeeze=False
+        )
+
+        for ax in axes.ravel():
+            ax.axis("off")
+
+        for ax, index in zip(
+            axes.ravel(),
+            candidate_indices
+        ):
+
+            colour_frame = repeat_bayer_to_bgr(
+                frames[index]
+            )
+
+            ax.imshow(
+                cv2.cvtColor(
+                    colour_frame,
+                    cv2.COLOR_BGR2RGB
+                )
+            )
+
+            ax.set_title(
+                f"{configuration} | Frame {index}"
+            )
+
+        plt.tight_layout()
+        plt.show()
+
+    else:
+
+        print(
+            "\nWARNING: No candidate frames detected."
+        )
+
+        print(
+            "Full temporary sequence retained "
+            "for investigation."
+        )
+
+    print(
+        "\nCAPTURE COMPLETED — "
+        "VISUAL REVIEW REQUIRED."
+    )
+
+    return acquisition_report

@@ -1,0 +1,19 @@
+{
+    "version": "2.0-development",
+    "specimen_id": "Type_01_S001",
+    "orientation_count": 5,
+    "localisation_visually_approved": true,
+    "blue_hue_range": [
+        85,
+        140
+    ],
+    "blue_saturation_min": 60,
+    "blue_value_min": 30,
+    "white_saturation_max": 60,
+    "white_value_min": 150,
+    "colour_categories_mutually_exclusive": true,
+    "dominant_colour_clusters": 3,
+    "pixels_per_mm": 12.25,
+    "calibration_status": "Preliminary",
+    "classification_validation_completed": false
+}

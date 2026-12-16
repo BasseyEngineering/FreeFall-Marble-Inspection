@@ -1,0 +1,12 @@
+{
+    "version": "0.1",
+    "status": "Preliminary development thresholds",
+    "minimum_circularity": 0.6,
+    "maximum_ellipse_ratio": 1.15,
+    "minimum_centre_y_px": 500,
+    "maximum_centre_y_px": 1780,
+    "expected_diameter_used_as_filter": false,
+    "reviewed_development_frames": 8,
+    "development_agreement_percent": 100.0,
+    "independent_validation_completed": false
+}

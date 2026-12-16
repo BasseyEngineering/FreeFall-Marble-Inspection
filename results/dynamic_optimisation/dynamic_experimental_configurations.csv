@@ -1,0 +1,8 @@
+configuration,exposure_us,gain_db,estimated_blur_px,exposure_supported,gain_supported,configuration_supported
+Baseline,500,12,21.806598823155976,True,True,True
+A,250,12,10.903299411577988,True,True,True
+B,250,15,10.903299411577988,True,True,True
+C,250,18,10.903299411577988,True,True,True
+D,100,15,4.361319764631195,True,True,True
+E,100,18,4.361319764631195,True,True,True
+F,100,21,4.361319764631195,True,True,True

@@ -1,0 +1,50 @@
+{
+    "version": "1.0-development",
+    "created_at": "2026-12-12T18:33:28.922454",
+    "experiment": "Camera repeatability experiment",
+    "marble_type": "Type_01",
+    "specimen_id": "Type_01_S001",
+    "reference_diameter_mm": 16.0,
+    "configurations": [
+        "A",
+        "C",
+        "E"
+    ],
+    "orientations_per_configuration": 5,
+    "total_planned_drops": 15,
+    "orientation_definitions": {
+        "1": {
+            "orientation_id": "O1",
+            "description": "Identifiable reference surface"
+        },
+        "2": {
+            "orientation_id": "O2",
+            "description": "Approximately 90-degree sideways rotation"
+        },
+        "3": {
+            "orientation_id": "O3",
+            "description": "Opposite surface"
+        },
+        "4": {
+            "orientation_id": "O4",
+            "description": "Rotation around a different axis"
+        },
+        "5": {
+            "orientation_id": "O5",
+            "description": "Another distinct surface"
+        }
+    },
+    "release_method": "Manual gravity release without deliberate spin",
+    "controlled_conditions": [
+        "Same physical reference marble",
+        "Same camera and lens",
+        "Same lighting",
+        "Same inspection rig",
+        "Consistent release position",
+        "Consistent release height",
+        "Same segmentation parameters"
+    ],
+    "orientation_limitation": "Nominal starting orientations only. Actual orientation during free fall is not measured.",
+    "expected_diameter_used_as_filter": false,
+    "calibration_status": "Preliminary"
+}

@@ -1,0 +1,32 @@
+{
+    "timestamp": "2026-12-12T18:20:54.133583",
+    "camera_settings": {
+        "model": "a2A2448-75ucBAS",
+        "serial_number": "40743925",
+        "width": 2448,
+        "height": 2048,
+        "offset_x": 12,
+        "offset_y": 8,
+        "pixel_format": "BayerRG8",
+        "exposure_us": 100.0,
+        "gain_db": 20.999999832131483,
+        "reported_fps": 71.80297264306742,
+        "trigger_mode": "Off",
+        "acquisition_mode": "Continuous",
+        "exposure_auto": "Off",
+        "gain_auto": "Off"
+    },
+    "acquisition_configuration_verified": true,
+    "planned_trials": 15,
+    "pending_trials": 15,
+    "capture_duration_seconds": 3.0,
+    "expected_frames_per_trial": 216,
+    "available_ram_gb": 4.105527296,
+    "required_ram_gb": 2.582916864,
+    "available_disk_gb": 31.00561408,
+    "required_disk_gb": 7.5121535999999995,
+    "ram_sufficient": true,
+    "disk_sufficient": true,
+    "calibration_status": "Preliminary",
+    "camera_settings_modified": false
+}
